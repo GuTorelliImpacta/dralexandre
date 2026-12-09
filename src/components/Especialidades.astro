@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import ExtLink from './ExtLink.astro';
+import { especialidades as e, WHATSAPP } from '../content/site';
+---
+<section class="section bg-paper-2" id="especialidades" aria-labelledby="esp-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="pill eyebrow">{e.pill}</p>
+      <h2 class="h2" id="esp-title" data-reveal>{e.h2}</h2>
+      <p class="sub lead">{e.sub}</p>
+    </div>
+    <div class="spec spec-grid" data-spec>
+      <div>
+        <ol class="spec-list" data-spec-list>
+          {e.items.map((it, i) => (
+            <li class={`spec-item${i === 0 ? ' is-open' : ''}`} id={it.id} data-index={i} data-slug={it.slug}>
+              <h3>
+                <button type="button" class="spec-btn" id={`spec-btn-${i}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`spec-panel-${i}`}>
+                  <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="t">{it.title}{it.badge && <span class="badge">{it.badge}</span>}</span>
+                  <Icon name="plus" class="chev" />
+                </button>
+              </h3>
+              <div class="spec-panel" id={`spec-panel-${i}`} role="region" aria-labelledby={`spec-btn-${i}`}>
+                <div>
+                  <div class="spec-mphoto ph">
+                    <Photo name={it.photo} alt={it.alt} position={it.position} sizes="(min-width: 1024px) 0px, (min-width: 768px) 80vw, calc(100vw - 84px)" />
+                  </div>
+                  <div class="spec-body">
+                    <p>{it.text}</p>
+                    {it.note && <span class="spec-note">{it.note}</span>}
+                    <ul class="spec-bullets">
+                      {it.bullets.map((b) => <li>{b}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="spec-foot">
+          <ExtLink href={WHATSAPP} class="link-arrow"><span>{e.cta}</span> <Icon name="arrow" class="ico arr" /></ExtLink>
+        </div>
+      </div>
+      <div class="spec-stage" data-spec-stage aria-hidden="true">
+        {e.items.map((it, i) => (
+          <figure class={i === 0 ? 'is-active' : ''} data-index={i}>
+            <div class="ph" style="position:absolute;inset:0">
+              <Photo name={it.photo} alt={it.alt} position={it.position} sizes="(min-width: 1024px) 540px, 0px" hidden />
+            </div>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { hero, WHATSAPP } from '../content/site';
+---
+<section class="hero on-dark" id="inicio" aria-labelledby="hero-title">
+  <div class="container hero-main">
+    <div class="hero-copy">
+      <p class="eyebrow in" style="--d:0">{hero.eyebrow}</p>
+      <p class="pill eyebrow in" style="--d:1">{hero.pill}</p>
+      <h1 class="h1" id="hero-title">
+        {hero.h1.map((l, i) => <><span class="ln"><span style={`--d:${i}`}>{l}</span></span>{' '}</>)}
+        <span class="ln"><span style={`--d:${hero.h1.length}`}><em class="in-em">{hero.h1Accent}</em></span></span>
+      </h1>
+      <p class="lead in" style="--d:3">{hero.lead}</p>
+      <div class="hero-actions in" style="--d:4">
+        <a class="btn btn-primary" href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-describedby="newtab">{hero.primary}</a>
+        <a class="btn btn-secondary" href="#especialidades">{hero.secondary}</a>
+      </div>
+      <div class="hero-units in" style="--d:5">
+        {hero.units.map((u) => (
+          <a href={u.href} target="_blank" rel="noopener noreferrer" aria-label={u.aria} aria-describedby="newtab">
+            <Icon name="pin" /><span>{u.label} · <u>{u.link}</u></span>
+          </a>
+        ))}
+      </div>
+      <p class="hero-caption in" style="--d:5">{hero.caption}</p>
+    </div>
+  </div>
+  <div class="pillars in" style="--d:6">
+    <div class="container">
+      <ul>
+        {hero.pillars.map((p) => <li><b>{p.title}</b><span>{p.text}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>

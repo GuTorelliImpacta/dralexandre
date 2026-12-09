@@ -1,0 +1,28 @@
+---
+import Photo from './Photo.astro';
+import ExtLink from './ExtLink.astro';
+import { implante as im, WHATSAPP_TRANSPLANTE } from '../content/site';
+---
+<section class="section dark-2 implante" id="implante-capilar" aria-labelledby="implante-title">
+  <div class="container implante-grid">
+    <div>
+      <p class="pill eyebrow">{im.pill}</p>
+      <h2 class="h2" id="implante-title" data-reveal>{im.h2}</h2>
+      <p class="lead">{im.lead}</p>
+      <ol class="steps">
+        {im.steps.map((s) => (
+          <li>
+            <span class="sn" aria-hidden="true">{s.n}</span>
+            <b><span class="sr-only">{s.n} · </span>{s.title}</b>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <ExtLink href={WHATSAPP_TRANSPLANTE} class="btn btn-gold">{im.cta}</ExtLink>
+    </div>
+    <figure class="implante-photo ph zoom" style="margin:0">
+      <Photo name={im.photo} alt={im.alt} position={im.position} sizes="(min-width: 1024px) 520px, calc(100vw - 40px)" />
+      <figcaption>{im.caption}</figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import { consulta as c } from '../content/site';
+---
+<section class="section bg-paper-2" id="consulta" aria-labelledby="consulta-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="pill eyebrow">{c.pill}</p>
+      <h2 class="h2" id="consulta-title" data-reveal>{c.h2}</h2>
+      <p class="sub lead">{c.sub}</p>
+    </div>
+    <ol class="timeline" data-timeline>
+      <span class="tl-line" aria-hidden="true"></span>
+      {c.steps.map((s, i) => (
+        <li>
+          <span class="sn" aria-hidden="true">{i + 1}</span>
+          <h3 class="h3">{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

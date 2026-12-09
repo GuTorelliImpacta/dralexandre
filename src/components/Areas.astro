@@ -1,0 +1,19 @@
+---
+import { areas } from '../content/site';
+---
+<section class="areas dark" id="areas-atendimento" aria-labelledby="areas-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="areas-title">{areas.h2}</h2>
+      <p>{areas.sub}</p>
+    </div>
+  </div>
+  <div class="marquee" data-marquee>
+    <ul>
+      {areas.items.map((i) => <li>{i}</li>)}
+    </ul>
+    <ul aria-hidden="true">
+      {areas.items.map((i) => <li>{i}</li>)}
+    </ul>
+  </div>
+</section>

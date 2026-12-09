@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+// Link externo: rel seguro, ícone ↗ e aviso "(abre em nova aba)" para leitores de tela (SPEC §6).
+interface Props { href: string; class?: string; 'aria-label'?: string; icon?: boolean; id?: string }
+const { href, class: cls, 'aria-label': aria, icon = true } = Astro.props;
+---
+<a href={href} class={cls} target="_blank" rel="noopener noreferrer" aria-label={aria} aria-describedby={aria ? 'newtab' : undefined}><slot />{icon && <Icon name="ext" class="ext-ico" />}{!aria && <span class="sr-only"> (abre em nova aba)</span>}</a>

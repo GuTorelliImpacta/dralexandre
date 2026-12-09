@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { sobre } from '../content/site';
+---
+<section class="section bg-paper-2" id="sobre" aria-labelledby="sobre-title">
+  <div class="container sobre-grid">
+    <div>
+      <p class="pill eyebrow">{sobre.pill}</p>
+      <h2 class="h2" id="sobre-title" data-reveal>{sobre.h2}</h2>
+      <p class="lead" style="margin-top:18px;color:color-mix(in srgb, var(--ink) 78%, transparent)">{sobre.sub}</p>
+      <p class="creds">{sobre.creds}</p>
+      <div class="about-body prose">
+        {sobre.paragraphs.map((p) => <p>{p}</p>)}
+        <blockquote class="quote">{sobre.quote}</blockquote>
+      </div>
+    </div>
+    <aside class="areas-card" aria-labelledby="areas-card-title">
+      <h3 class="h3" id="areas-card-title">{sobre.cardTitle}</h3>
+      <ul>
+        {sobre.areas.map((a) => <li><Icon name={a.icon} /><span>{a.text}</span></li>)}
+      </ul>
+    </aside>
+  </div>
+</section>

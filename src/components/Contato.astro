@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro';
+import ExtLink from './ExtLink.astro';
+import { contato as c, especialidades, WHATSAPP, TEL, PHONE_LABEL } from '../content/site';
+const f = c.form;
+---
+<section class="section bg-paper contato cv" id="contato" aria-labelledby="contato-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="pill eyebrow">{c.pill}</p>
+      <h2 class="h2" id="contato-title" data-reveal>{c.h2}</h2>
+      <p class="sub lead">{c.sub}</p>
+    </div>
+    <div class="contato-grid">
+      <div>
+        <h3 class="block-title h3">{c.unitsTitle}</h3>
+        <p class="block-sub">{c.unitsSub}</p>
+        <div class="unit-list">
+          {c.units.map((u) => (
+            <div class="unit-item">
+              <p class="tag eyebrow">{u.tag}</p>
+              <h4>{u.name}</h4>
+              <address>
+                {u.address.map((l, i) => <>{i > 0 && <br />}{l}</>)}
+              </address>
+              <div class="unit-links">
+                <ExtLink href={u.waze} class="link-small">{c.wazeLabel}</ExtLink>
+                <ExtLink href={u.maps} class="link-small">{c.mapsLabel}</ExtLink>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="phone-row">
+          <b>{c.phoneTitle}</b>
+          <div class="nums">
+            <ExtLink href={WHATSAPP} icon={false}>{PHONE_LABEL}</ExtLink>
+            <a class="tel" href={TEL}>Ligar</a>
+          </div>
+        </div>
+        <ExtLink href={WHATSAPP} class="btn btn-primary btn-wa" icon={false}><Icon name="whatsapp" /> {c.button}</ExtLink>
+      </div>
+
+      <div class="form-card">
+        <h3 class="h3" style="font-size:1.625rem">{f.title}</h3>
+        <p class="note">{f.note}</p>
+        <form id="contact-form" novalidate data-form data-wa={WHATSAPP}>
+          <div class="field">
+            <label for="f-name">{f.name.label}<span class="req" aria-hidden="true"> *</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required placeholder={f.name.placeholder} aria-describedby="f-name-h f-name-e" data-err={f.name.error} />
+            <p class="helper" id="f-name-h">{f.name.helper}</p>
+            <p class="err" id="f-name-e" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-contact">{f.contact.label}<span class="req" aria-hidden="true"> *</span></label>
+            <input id="f-contact" name="contact" type="text" inputmode="text" autocomplete="on" required placeholder={f.contact.placeholder} aria-describedby="f-contact-h f-contact-e" data-err={f.contact.error} />
+            <p class="helper" id="f-contact-h">{f.contact.helper}</p>
+            <p class="err" id="f-contact-e" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-interest">{f.interest.label}<span class="req" aria-hidden="true"> *</span></label>
+            <select id="f-interest" name="interest" required aria-describedby="f-interest-e" data-err={f.interest.error}>
+              <option value="">{f.interest.placeholder}</option>
+              {especialidades.items.map((it) => <option value={it.title}>{it.title}</option>)}
+            </select>
+            <p class="err" id="f-interest-e" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-msg">{f.message.label}</label>
+            <textarea id="f-msg" name="message" maxlength="600" placeholder={f.message.placeholder} aria-describedby="f-msg-h"></textarea>
+            <p class="helper" id="f-msg-h"><span>{f.message.helper}</span><span data-counter aria-hidden="true">0/600</span></p>
+          </div>
+          <button class="btn btn-primary" type="submit"><Icon name="whatsapp" /> {f.submit}</button>
+          <p class="form-status" role="status" data-status></p>
+          <noscript><p class="note">Para enviar o formulário é preciso ativar o JavaScript. Você também pode usar o botão "{c.button}".</p></noscript>
+        </form>
+      </div>
+    </div>
+
+    <div class="reviews">
+      <h3>{c.reviews.title}</h3>
+      <p class="note">{c.reviews.note}</p>
+      <div class="review-cards">
+        {c.reviews.cards.map((r) => (
+          <ExtLink href={r.href} class="review" icon={false}>
+            <span class="g" aria-hidden="true">G</span>
+            <span class="tag eyebrow">{r.tag}</span>
+            <b>{r.title}</b>
+            <span class="txt">{r.text}</span>
+            <span class="stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="star" />)}</span>
+          </ExtLink>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

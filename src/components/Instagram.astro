@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { instagram as ig } from '../content/site';
+---
+<section class="ig-section bg-paper-2 " id="instagram" aria-labelledby="ig-title" style="contain-intrinsic-size:auto 360px">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:32px">
+      <p class="pill eyebrow">{ig.pill}</p>
+      <h2 class="h2" id="ig-title" data-reveal style="font-size:clamp(1.75rem,3.2vw,2.5rem)">{ig.h2}</h2>
+      <p class="sub">{ig.sub}</p>
+    </div>
+    <ul class="ig-cards">
+      {ig.cards.map((c) => (
+        <li>
+          <a class="ig-card" href={c.href} target="_blank" rel="noopener noreferrer" aria-describedby="newtab">
+            <Icon name="instagram" />
+            <span><b>{c.handle}</b><span>{c.text}</span></span>
+            <Icon name="arrow" class="ico arr" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

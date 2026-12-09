@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { footer as f } from '../content/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer dark">
+  <div class="container">
+    <div class="footer-top">
+      <div class="fbrand">
+        <b>{f.brand}</b><span class="cr">{f.creds}</span>
+        <p>{f.tagline}</p>
+      </div>
+      <div class="fcols">
+        {f.cols.map((col) => (
+          <div>
+            <h3>{col.title}</h3>
+            <ul>
+              {col.links.map((l) => l.href ? (
+                <li><a href={l.href} target="_blank" rel="noopener noreferrer" aria-describedby="newtab">{l.label}<Icon name="ext" class="ext-ico" /></a></li>
+              ) : <li class="plain">{l.label}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>{f.legal}</p>
+      <p>{f.disclaimer}</p>
+      <p>{f.copyright(year)}</p>
+    </div>
+  </div>
+</footer>

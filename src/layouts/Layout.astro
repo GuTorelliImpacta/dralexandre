@@ -1,0 +1,103 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import frauncesUrl from '../assets/fonts/fraunces-latin-wght-normal.woff2?url';
+import { head, IG, GOOGLE_REVIEW_1, GOOGLE_REVIEW_2, especialidades } from '../content/site';
+
+const site = (Astro.site ?? new URL('https://nucleoatp.com.br')).toString().replace(/\/$/, '');
+const canonical = `${site}/`;
+const ogImage = `${site}/og-image.jpg`;
+
+const phone = '+5511950889555';
+const addr = (street: string, zip: string) => ({
+  '@type': 'PostalAddress', streetAddress: street, addressLocality: 'São Paulo', addressRegion: 'SP', postalCode: zip, addressCountry: 'BR',
+});
+const sameAs = [IG.atp, IG.bodystrong, IG.alexandre, GOOGLE_REVIEW_1, GOOGLE_REVIEW_2];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['MedicalClinic', 'MedicalBusiness'],
+      '@id': `${canonical}#clinica`,
+      name: 'Núcleo ATP',
+      alternateName: 'Núcleo ATP | Dr. Alexandre Torelli',
+      url: canonical,
+      image: ogImage,
+      description: head.description,
+      telephone: phone,
+      medicalSpecialty: 'Medicina do Exercício e do Esporte',
+      sameAs,
+      address: addr('Rua Joaquim Floriano, 466, Conjunto 2315, Itaim Bibi', '04534-002'),
+      department: [
+        { '@type': 'MedicalClinic', name: 'Núcleo ATP — Unidade 1 (Itaim Bibi)', telephone: phone, sameAs: [IG.atp, GOOGLE_REVIEW_1], address: addr('Rua Joaquim Floriano, 466, Conjunto 2315, Itaim Bibi', '04534-002') },
+        { '@type': 'MedicalClinic', name: 'Clínica Bodystrong — Unidade 2 (Santana)', telephone: phone, sameAs: [IG.bodystrong, GOOGLE_REVIEW_2], address: addr('Rua Maria Curupaiti, 441, Sala 5013, Vila Ester', '02452-001') },
+      ],
+      employee: [
+        { '@id': `${canonical}#dr-alexandre` },
+        { '@id': `${canonical}#dra-karina` },
+      ],
+      availableService: especialidades.items.map((i) => ({ '@type': 'MedicalProcedure', name: i.title })),
+      knowsAbout: ['Medicina do Exercício e do Esporte', 'Emagrecimento', 'Ganho de massa muscular', 'Menopausa', 'Andropausa', 'Reposição hormonal', 'Implante hormonal', 'Transplante capilar FUE', 'Nutrição clínica', 'Composição corporal'],
+    },
+    {
+      '@type': 'Physician',
+      '@id': `${canonical}#dr-alexandre`,
+      name: 'Dr. Alexandre Torelli',
+      jobTitle: 'Médico do exercício e do esporte',
+      worksFor: { '@id': `${canonical}#clinica` },
+      sameAs: [IG.alexandre],
+      identifier: [
+        { '@type': 'PropertyValue', name: 'CRM/SP', value: '140909' },
+        { '@type': 'PropertyValue', name: 'RQE', value: '77907' },
+        { '@type': 'PropertyValue', name: 'TEME', value: '181100' },
+      ],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${canonical}#dra-karina`,
+      name: 'Dra. Karina Affonso',
+      jobTitle: 'Nutricionista',
+      identifier: 'CRN-3 96902',
+      worksFor: { '@id': `${canonical}#clinica` },
+      sameAs: [IG.karina],
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{head.title}</title>
+    <meta name="description" content={head.description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0E2F35" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:site_name" content={head.siteName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={head.ogTitle} />
+    <meta property="og:description" content={head.ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Núcleo ATP — Dr. Alexandre Torelli · Medicina do Exercício e do Esporte" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={head.ogTitle} />
+    <meta name="twitter:description" content={head.ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Pular para o conteúdo</a>
+    <span id="newtab" hidden>abre em nova aba</span>
+    <slot />
+  </body>
+</html>

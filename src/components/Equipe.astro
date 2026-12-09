@@ -1,0 +1,21 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import ExtLink from './ExtLink.astro';
+import { equipe as eq } from '../content/site';
+---
+<section class="section bg-paper equipe " id="equipe" aria-labelledby="equipe-title">
+  <div class="container equipe-grid">
+    <div class="equipe-photo ph zoom">
+      <Photo name={eq.photo} alt={eq.alt} position={eq.position} sizes="(min-width: 1024px) 480px, calc(100vw - 40px)" />
+    </div>
+    <div>
+      <p class="pill eyebrow">{eq.pill}</p>
+      <h2 class="h2" id="equipe-title" data-reveal>{eq.h2}</h2>
+      <p class="name">{eq.name}</p>
+      <p class="role"><span>{eq.role}</span> <span class="reg">{eq.reg}</span></p>
+      <p class="txt">{eq.text}</p>
+      <ExtLink href={eq.igHref} class="link-small"><Icon name="instagram" class="ico" /> {eq.ig}</ExtLink>
+    </div>
+  </div>
+</section>

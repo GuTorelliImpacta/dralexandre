@@ -1,0 +1,14 @@
+---
+// <picture> AVIF + WebP responsivo a partir de src/assets/photos (SPEC §3). Self-hosted, com hash no build.
+interface Props { name: string; alt: string; sizes: string; position?: string; eager?: boolean; hidden?: boolean }
+const { name, alt, sizes, position = '50% 50%', eager = false, hidden = false } = Astro.props;
+const files = import.meta.glob('../assets/photos/*.{avif,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const url = (w: number, ext: string) => files[`../assets/photos/${name}-${w}.${ext}`];
+const widths = [640, 1024, 1536];
+const set = (ext: string) => widths.map((w) => `${url(w, ext)} ${w}w`).join(', ');
+---
+<picture>
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+  <img src={url(1024, 'webp')} srcset={set('webp')} sizes={sizes} width="1536" height="1024" alt={hidden ? '' : alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={`object-position:${position}`} />
+</picture>
